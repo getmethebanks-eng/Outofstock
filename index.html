@@ -1,10 +1,177 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Unavailable</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Out of Stock</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            background: #08090d;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 25px;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 35px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 65, 65, 0.08);
+            border: 1px solid rgba(255, 65, 65, 0.25);
+            box-shadow: 0 0 50px rgba(255, 50, 50, 0.08);
+            font-size: 38px;
+            animation: pulse 2.5s infinite;
+        }
+
+        .status {
+            display: inline-block;
+            color: #ff5555;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 65px);
+            font-weight: 900;
+            letter-spacing: -3px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #ff4545;
+        }
+
+        p {
+            color: #888b98;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .line {
+            width: 45px;
+            height: 3px;
+            background: #ff4545;
+            margin: 35px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #ff4545;
+        }
+
+        .footer {
+            color: #454752;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: #ff2222;
+            filter: blur(180px);
+            opacity: 0.08;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .glow.one {
+            top: -150px;
+            right: -100px;
+        }
+
+        .glow.two {
+            bottom: -180px;
+            left: -100px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 50, 50, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 50, 50, 0.2);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
 </head>
-<body style="font-family:Segoe UI; text-align:center; margin-top:100px;">
-  <h2>OUT OF STOCK</h2>
-  <p></p>
+
+<body>
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <main class="container">
+
+        <div class="icon">✕</div>
+
+        <div class="status">CURRENTLY UNAVAILABLE</div>
+
+        <h1>OUT OF <span>STOCK.</span></h1>
+
+        <p>
+            This item is currently unavailable.
+            We're working on getting it back.
+            Please check again soon.
+        </p>
+
+        <div class="line"></div>
+
+        <div class="footer">THANK YOU FOR YOUR PATIENCE</div>
+
+    </main>
+
 </body>
 </html>
